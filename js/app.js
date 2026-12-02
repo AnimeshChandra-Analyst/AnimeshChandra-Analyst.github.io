@@ -69,22 +69,17 @@
     return src;
   }
 
-  // ---- Project cards ----
-  function renderProjects() {
-    const grid = document.getElementById("project-grid");
-    if (!grid) return;
-
-    grid.innerHTML = PROJECTS_DATA.map((p) => {
-      const externalHref = p.viewUrl || p.repoUrl || "#";
-      const studyHref = p.caseStudy
-        ? `case-study.html?project=${encodeURIComponent(p.caseStudy)}`
-        : "";
-      const mediaHref = studyHref || externalHref;
-      const mediaAttrs = studyHref ? "" : ` target="_blank" rel="noopener"`;
-      const size = Number.isFinite(p.imageWidth) && Number.isFinite(p.imageHeight)
-        ? ` width="${p.imageWidth}" height="${p.imageHeight}"`
-        : "";
-      return `
+  function projectCardHtml(p) {
+    const externalHref = p.viewUrl || p.repoUrl || "#";
+    const studyHref = p.caseStudy
+      ? `case-study.html?project=${encodeURIComponent(p.caseStudy)}`
+      : "";
+    const mediaHref = studyHref || externalHref;
+    const mediaAttrs = studyHref ? "" : ` target="_blank" rel="noopener"`;
+    const size = Number.isFinite(p.imageWidth) && Number.isFinite(p.imageHeight)
+      ? ` width="${p.imageWidth}" height="${p.imageHeight}"`
+      : "";
+    return `
       <article class="project-card${p.featured ? " featured" : ""}">
         <a class="project-media" href="${mediaHref}"${mediaAttrs}>
           <img src="${p.image}" alt="${esc(p.title)}"${size} loading="lazy" />
@@ -102,10 +97,29 @@
         </div>
       </article>
     `;
-    }).join("");
+  }
 
+  // ---- Project cards ----
+  // Case studies stay in the first grid. Anything without a case study
+  // goes under the "More projects" heading.
+  function renderProjects() {
+    const grid = document.getElementById("project-grid");
+    if (!grid) return;
+
+    const earlierGrid = document.getElementById("earlier-grid");
+    const main = [];
+    const earlier = [];
+    PROJECTS_DATA.forEach((p) => {
+      if (earlierGrid && !p.caseStudy) earlier.push(p);
+      else main.push(p);
+    });
+
+    grid.innerHTML = main.map(projectCardHtml).join("");
+    if (earlierGrid) earlierGrid.innerHTML = earlier.map(projectCardHtml).join("");
+
+    const cards = document.querySelectorAll(".project-card");
     if (prefersReducedMotion) {
-      document.querySelectorAll(".project-card").forEach((c) => c.classList.add("is-visible"));
+      cards.forEach((c) => c.classList.add("is-visible"));
       return;
     }
 
@@ -118,7 +132,7 @@
       });
     }, { threshold: 0.15 });
 
-    document.querySelectorAll(".project-card").forEach((card) => cardObserver.observe(card));
+    cards.forEach((card) => cardObserver.observe(card));
   }
 
   // ---- Footer year ----

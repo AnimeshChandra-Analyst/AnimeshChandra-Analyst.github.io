@@ -43,6 +43,7 @@ const PROJECTS_DATA = [
      viewUrl: "https://animeshchandra-analystappio-sweden-job-market.streamlit.app/",
      caseStudy: "sweden-job-market"
   },
+  // More projects. These four stay after the three case studies.
   {
     featured: false,
     title: "ByteHaven: Post-Pandemic Performance Analysis",
@@ -67,7 +68,7 @@ const PROJECTS_DATA = [
     featured: false,
     title: "Tableau Stockholm Airbnb Dashboard",
     description: "An interactive dashboard visualizing Airbnb listings across Stockholm: pricing, availability, and neighborhood trends in the short-term rental market.",
-    tags: ["Tableau"],
+    tags: ["Tableau", "Coursework"],
     image: "images/Sthlm.jpg",
     imageWidth: 960,
     imageHeight: 640,
