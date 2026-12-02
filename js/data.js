@@ -43,6 +43,7 @@ const PROJECTS_DATA = [
      viewUrl: "https://animeshchandra-analystappio-sweden-job-market.streamlit.app/",
      caseStudy: "sweden-job-market"
   },
+  // Earlier coursework. These four stay after the three case studies.
   {
     featured: false,
     title: "ByteHaven: Post-Pandemic Performance Analysis",
