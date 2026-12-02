@@ -101,7 +101,7 @@
 
   // ---- Project cards ----
   // Case studies stay in the first grid. Anything without a case study
-  // (the older coursework) goes under the "Earlier coursework" heading.
+  // goes under the "More projects" heading.
   function renderProjects() {
     const grid = document.getElementById("project-grid");
     if (!grid) return;
