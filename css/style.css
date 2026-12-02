@@ -488,10 +488,20 @@ section h2 {
 /* ============================================
    CONTACT
    ============================================ */
+/* Email is one long word (~246px). Equal columns let it run into
+   LinkedIn, so each column sizes to its text and free space sits
+   between them. That keeps Social and CV further right. */
+.contact {
+  container-type: inline-size;
+}
+
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
-  gap: 1.5rem;
+  grid-template-columns: max-content max-content max-content max-content;
+  justify-content: space-between;
+  align-items: start;
+  column-gap: 1.75rem;
+  row-gap: 1.5rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -508,7 +518,38 @@ section h2 {
   margin-bottom: 0.4rem;
 }
 
-.contact-item p { margin: 0; }
+.contact-item p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Four content-sized columns need about 780px inside the card.
+   Below that, pair them up, then stack on a phone. */
+@container (max-width: 50rem) {
+  .contact-grid {
+    grid-template-columns: max-content max-content;
+  }
+}
+
+@container (max-width: 32rem) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: start;
+  }
+
+  .contact-item { min-width: 0; }
+
+  .contact-item p {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The address is ~246px. Below that, the default card padding
+   would wrap "com" onto its own line, so ease the side padding. */
+@container (max-width: 19.5rem) {
+  .contact-grid { padding-inline: 0.75rem; }
+}
 
 /* ============================================
    FOOTER
